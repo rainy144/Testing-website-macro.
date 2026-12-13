@@ -683,6 +683,7 @@
             const emptyUploadBtn = document.getElementById("emptyUploadBtn");
             const modalDeleteBtn = document.getElementById("modalDeleteBtn");
             const ownerPanelNavBtn = document.getElementById("ownerPanelNavBtn");
+            const exportHtmlBtn = document.getElementById("exportHtmlBtn");
             const loginForm = document.getElementById("loginForm");
             const loggedInView = document.getElementById("loggedInView");
             const modalTitle = document.getElementById("loginModalTitle");
@@ -733,39 +734,9 @@
             if (emptyUploadBtn) emptyUploadBtn.classList.toggle("hidden", !staff);
             if (modalDeleteBtn) modalDeleteBtn.classList.toggle("hidden", !staff);
             if (ownerPanelNavBtn) ownerPanelNavBtn.classList.toggle("hidden", !owner);
-        }
-
-        function saveState() {
-            try {
-                window.localStorage.setItem(STORAGE_MACROS_KEY, JSON.stringify(macros));
-                window.localStorage.setItem(STORAGE_FAVS_KEY, JSON.stringify(favorites));
-            } catch (err) {}
-        }
-
-        function showToast(message) {
-            const toast = document.getElementById("toast");
-            const toastMsg = document.getElementById("toastMsg");
-            if (!toast || !toastMsg) return;
-            toastMsg.textContent = message;
-            toast.classList.remove("translate-y-24", "opacity-0", "pointer-events-none");
-            clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => {
-                toast.classList.add("translate-y-24", "opacity-0", "pointer-events-none");
-            }, 2800);
-        }
-
-        function getBotterBadgeStyle(botter) {
-            switch (botter) {
-                case "Echo":
-                    return "bg-cyan-500/15 text-cyan-300 border-cyan-500/30";
-                case "GDH":
-                    return "bg-emerald-500/15 text-emerald-300 border-emerald-500/30";
-                case "Mega Hack v8":
-                    return "bg-purple-500/15 text-purple-300 border-purple-500/30";
-                case "yBot":
-                    return "bg-amber-500/15 text-amber-300 border-amber-500/30";
-                default:
-                    return "bg-slate-800 text-slate-300 border-slate-700";
+            if (exportHtmlBtn) {
+                const isGitHubPages = window.location.hostname.endsWith("github.io");
+                exportHtmlBtn.classList.toggle("hidden", isGitHubPages || !staff);
             }
         }
 
