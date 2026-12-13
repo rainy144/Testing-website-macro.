@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X's Macro Library — GD Botter Replays &amp; Macros</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        };
+
+        // Global Export HTML function ready immediately
+        window.exportWebsiteHTML = function() {
+            try {
+                const clone = document.documentElement.cloneNode(true);
+                const toastEl = clone.querySelector('#toast');
+                if (toastEl) {
+                    toastEl.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+                }
+                const fullHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
+                const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "index.html";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                if (typeof showToast === "function") {
+                    showToast("Downloaded index.html! Upload it to GitHub Pages.");
+                }
+            } catch (err) {
+                console.error("Export failed:", err);
+            }
+        };
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-30 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <!-- Brand Identity -->
+            <div class="flex items-center gap-2.5 shrink-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 via-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+                    <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-extrabold text-base sm:text-lg tracking-tight text-white">X's Macro Library</span>
+                        <span class="hidden sm:inline-block text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">GD Botter Hub</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 hidden sm:block">Echo • GDH • Mega Hack • yBot Replays</p>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2">
+                <button type="button" id="exportHtmlBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 border border-slate-700 text-xs sm:text-sm font-medium transition-all cursor-pointer" title="Download this entire website as index.html for GitHub">
+                    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                    </svg>
+                    <span>Export HTML</span>
+                </button>
+
+                <button type="button" id="openUploadBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 active:scale-95 text-slate-950 font-semibold text-xs sm:text-sm shadow-lg shadow-cyan-500/25 transition-all cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                    </svg>
+                    <span>Upload Macro</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- Hero & Stats Banner -->
+        <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800/80 border border-slate-800 p-5 sm:p-7 mb-6">
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800/90 border border-slate-700/80 text-xs text-cyan-300 font-mono mb-3">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Geometry Dash Replay Vault • Frame-Accurate Bot Macros
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-2">
+                        Geometry Dash Botter Macro &amp; Replay Archive
+                    </h1>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                        Browse, inspect, and download <span class="text-slate-200 font-medium">.echo</span>, <span class="text-slate-200 font-medium">.gdr</span>, <span class="text-slate-200 font-medium">.mhr</span>, and <span class="text-slate-200 font-medium">.ybot</span> replays uploaded to X's Macro Library.
+                    </p>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
+                    <div class="bg-slate-950/70 border border-slate-800/90 rounded-xl p-3 text-center">
+                        <div id="statTotalMacros" class="text-lg sm:text-2xl font-extrabold text-white font-mono">0</div>
+                        <div class="text-[10px] sm:text-[11px] text-slate-400 uppercase tracking-wider mt-0.5">Macros</div>
+                    </div>
+                    <div class="bg-slate-950/70 border border-slate-800/90 rounded-xl p-3 text-center">
+                        <div id="statTotalDownloads" class="text-lg sm:text-2xl font-extrabold text-cyan-400 font-mono">0</div>
+                        <div class="text-[10px] sm:text-[11px] text-slate-400 uppercase tracking-wider mt-0.5">Downloads</div>
+                    </div>
+                    <div class="bg-slate-950/70 border border-slate-800/90 rounded-xl p-3 text-center">
+                        <div id="statSavedCount" class="text-lg sm:text-2xl font-extrabold text-amber-400 font-mono">0</div>
+                        <div class="text-[10px] sm:text-[11px] text-slate-400 uppercase tracking-wider mt-0.5">Starred</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search & Botter Filter Bar -->
+        <section class="flex flex-col md:flex-row gap-3 mb-6">
+            <!-- Search Input -->
+            <div class="relative flex-1">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/>
+                </svg>
+                <input type="text" id="searchInput" placeholder="Search level name, Level ID, or bot format..."
+                    class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors">
+            </div>
+
+            <!-- Botter Category Pills -->
+            <div id="categoryFilters" class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
+                <button type="button" data-cat="All" class="cat-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-500 text-slate-950 transition-all shrink-0 cursor-pointer">All Bots</button>
+                <button type="button" data-cat="Echo" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition-all shrink-0 cursor-pointer">Echo (.echo)</button>
+                <button type="button" data-cat="GDH" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition-all shrink-0 cursor-pointer">GDH (.gdr)</button>
+                <button type="button" data-cat="Mega Hack" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition-all shrink-0 cursor-pointer">Mega Hack (.mhr)</button>
+                <button type="button" data-cat="yBot" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition-all shrink-0 cursor-pointer">yBot (.ybot)</button>
+                <button type="button" data-cat="Favorites" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 text-amber-300 border border-slate-800 hover:border-amber-500/40 transition-all shrink-0 cursor-pointer">★ Starred</button>
+            </div>
+        </section>
+
+        <!-- Macro Grid -->
+        <section id="macroGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Cards injected via JS -->
+        </section>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="text-center py-16 px-4 rounded-2xl bg-slate-900/50 border border-slate-800/80">
+            <div class="w-12 h-12 rounded-2xl bg-slate-800 text-cyan-400 flex items-center justify-center mx-auto mb-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                </svg>
+            </div>
+            <h3 id="emptyTitle" class="text-base font-bold text-white mb-1">Your macro library is empty</h3>
+            <p id="emptySubtitle" class="text-xs text-slate-400 mb-4">Upload your first Geometry Dash macro file (.echo, .gdr, .mhr, or .ybot) to get started.</p>
+            <div class="flex items-center justify-center gap-2">
+                <button type="button" id="emptyUploadBtn" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-xs font-bold text-slate-950 transition-colors cursor-pointer">Upload Macro</button>
+                <button type="button" id="resetFiltersBtn" class="hidden px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white transition-colors cursor-pointer">Reset Filters</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Inspect Replay Modal -->
+    <div id="inspectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span id="modalBotBadge" class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Bot</span>
+                        <span id="modalTpsBadge" class="text-[11px] font-mono text-slate-400">TPS</span>
+                    </div>
+                    <h2 id="modalTitle" class="text-lg font-bold text-white mt-1"></h2>
+                </div>
+                <button type="button" id="closeInspectBtn" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-5 space-y-4">
+                <p id="modalDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+
+                <div class="grid grid-cols-3 gap-2.5 text-xs font-mono">
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
+                        <span class="text-slate-500 block text-[10px]">LEVEL ID</span>
+                        <span id="modalLevelId" class="text-slate-200 font-semibold">—</span>
+                    </div>
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
+                        <span class="text-slate-500 block text-[10px]">DIFFICULTY</span>
+                        <span id="modalDifficulty" class="text-rose-400 font-semibold">—</span>
+                    </div>
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
+                        <span class="text-slate-500 block text-[10px]">FILE NAME</span>
+                        <span id="modalFilename" class="text-cyan-300 font-semibold truncate block">—</span>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Replay File Contents</span>
+                        <button type="button" id="copyCodeBtn" class="text-xs font-medium text-cyan-400 hover:text-cyan-300 cursor-pointer">Copy Raw Data</button>
+                    </div>
+                    <pre id="modalCodeBlock" class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs font-mono text-emerald-300 overflow-x-auto max-h-52"></pre>
+                </div>
+
+                <div class="flex items-center justify-between gap-2.5 pt-2">
+                    <button type="button" id="modalDeleteBtn" class="px-4 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 font-semibold text-xs sm:text-sm transition-all cursor-pointer">
+                        Delete Macro
+                    </button>
+                    <button type="button" id="modalDownloadBtn" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm shadow-lg shadow-cyan-500/20 transition-all cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                        </svg>
+                        Download Replay File
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload New Macro Modal -->
+    <div id="uploadModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800">
+                <h2 class="text-base sm:text-lg font-bold text-white">Upload GD Botter Macro</h2>
+                <button type="button" id="closeUploadBtn" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="uploadForm" class="p-5 space-y-3.5 text-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Level Name *</label>
+                        <input type="text" id="upTitle" required class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-cyan-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">GD Level ID *</label>
+                        <input type="text" id="upLevelId" required class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white font-mono focus:outline-none focus:border-cyan-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Botter</label>
+                        <select id="upBotter" class="w-full px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-cyan-500">
+                            <option value="Echo">Echo (.echo)</option>
+                            <option value="GDH">GDH (.gdr)</option>
+                            <option value="Mega Hack">Mega Hack (.mhr)</option>
+                            <option value="yBot">yBot (.ybot)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Difficulty</label>
+                        <select id="upDiff" class="w-full px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-cyan-500">
+                            <option value="Extreme Demon">Extreme Demon</option>
+                            <option value="Top 1 / Impossible">Top 1 / Impossible</option>
+                            <option value="Insane Demon">Insane Demon</option>
+                            <option value="Hard Demon">Hard Demon</option>
+                            <option value="Medium Demon">Medium Demon</option>
+                            <option value="Easy Demon">Easy Demon</option>
+                            <option value="Challenge">Challenge</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">TPS / FPS *</label>
+                        <input type="text" id="upTps" required class="w-full px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white font-mono focus:outline-none focus:border-cyan-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Select Replay File (.echo, .gdr, .mhr, .ybot) *</label>
+                    <input type="file" id="upFilePicker" required class="w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-cyan-300 hover:file:bg-slate-700 cursor-pointer">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Description / Notes *</label>
+                    <textarea id="upDesc" rows="2" required class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-cyan-500"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm shadow-lg shadow-cyan-500/20 transition-all cursor-pointer">
+                    Publish Macro to Library
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900 border border-cyan-500/40 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+        <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+        <span id="toastMsg">Ready</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-900 py-5 px-4 text-center text-xs text-slate-500">
+        X's Macro Library • Geometry Dash Botter Archive
+    </footer>
+
+    <script>
+        const STORAGE_MACROS_KEY = "x_gd_macros_clean_v1";
+        const STORAGE_FAVS_KEY = "x_gd_favs_clean_v1";
+
+        let macros = [];
+        let favorites = [];
+        let activeCategory = "All";
+        let searchQuery = "";
+        let currentInspectMacro = null;
+
+        function initLibraryData() {
+            macros = [];
+            favorites = [];
+            try {
+                const rawM = window.localStorage.getItem(STORAGE_MACROS_KEY);
+                if (rawM) {
+                    const parsed = JSON.parse(rawM);
+                    if (Array.isArray(parsed)) {
+                        macros = parsed;
+                    }
+                }
+                const rawF = window.localStorage.getItem(STORAGE_FAVS_KEY);
+                if (rawF) {
+                    const parsedF = JSON.parse(rawF);
+                    if (Array.isArray(parsedF)) {
+                        favorites = parsedF;
+                    }
+                }
+            } catch (err) {
+                // Fallback safely if localStorage is restricted
+            }
+        }
+
+        function saveState() {
+            try {
+                window.localStorage.setItem(STORAGE_MACROS_KEY, JSON.stringify(macros));
+                window.localStorage.setItem(STORAGE_FAVS_KEY, JSON.stringify(favorites));
+            } catch (err) {}
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            const toastMsg = document.getElementById("toastMsg");
+            if (!toast || !toastMsg) return;
+            toastMsg.textContent = message;
+            toast.classList.remove("translate-y-24", "opacity-0", "pointer-events-none");
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add("translate-y-24", "opacity-0", "pointer-events-none");
+            }, 2800);
+        }
+
+        function getBotterBadgeStyle(botter) {
+            switch (botter) {
+                case "Echo":
+                    return "bg-cyan-500/15 text-cyan-300 border-cyan-500/30";
+                case "GDH":
+                    return "bg-emerald-500/15 text-emerald-300 border-emerald-500/30";
+                case "Mega Hack":
+                    return "bg-purple-500/15 text-purple-300 border-purple-500/30";
+                case "yBot":
+                    return "bg-amber-500/15 text-amber-300 border-amber-500/30";
+                default:
+                    return "bg-slate-800 text-slate-300 border-slate-700";
+            }
+        }
+
+        function updateStats() {
+            const totalMacrosEl = document.getElementById("statTotalMacros");
+            const totalDownloadsEl = document.getElementById("statTotalDownloads");
+            const savedCountEl = document.getElementById("statSavedCount");
+
+            const totalDownloads = macros.reduce((sum, m) => sum + (m.downloads || 0), 0);
+            if (totalMacrosEl) totalMacrosEl.textContent = macros.length;
+            if (totalDownloadsEl) totalDownloadsEl.textContent = totalDownloads;
+            if (savedCountEl) savedCountEl.textContent = favorites.length;
+        }
+
+        function triggerMacroDownload(macro) {
+            macro.downloads = (macro.downloads || 0) + 1;
+            saveState();
+            updateStats();
+            renderGrid();
+
+            const blob = new Blob([macro.code || ""], { type: "application/octet-stream" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = macro.filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+            showToast("Downloaded " + macro.filename);
+        }
+
+        function toggleFavorite(id) {
+            if (favorites.includes(id)) {
+                favorites = favorites.filter(f => f !== id);
+                showToast("Removed from Starred");
+            } else {
+                favorites.push(id);
+                showToast("Added to Starred");
+            }
+            saveState();
+            updateStats();
+            renderGrid();
+        }
+
+        function openInspectModal(macro) {
+            currentInspectMacro = macro;
+            document.getElementById("modalBotBadge").textContent = macro.botter;
+            document.getElementById("modalBotBadge").className = "text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-md border " + getBotterBadgeStyle(macro.botter);
+            document.getElementById("modalTpsBadge").textContent = macro.tps;
+            document.getElementById("modalTitle").textContent = macro.title;
+            document.getElementById("modalDesc").textContent = macro.description;
+            document.getElementById("modalLevelId").textContent = macro.levelId;
+            document.getElementById("modalDifficulty").textContent = macro.difficulty;
+            document.getElementById("modalFilename").textContent = macro.filename;
+            document.getElementById("modalCodeBlock").textContent = macro.code;
+
+            const modal = document.getElementById("inspectModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeInspectModal() {
+            const modal = document.getElementById("inspectModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            currentInspectMacro = null;
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById("macroGrid");
+            const empty = document.getElementById("emptyState");
+            const emptyTitle = document.getElementById("emptyTitle");
+            const emptySubtitle = document.getElementById("emptySubtitle");
+            const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+            if (!grid) return;
+
+            const filtered = macros.filter(m => {
+                const matchesCat =
+                    activeCategory === "All" ||
+                    (activeCategory === "Favorites" && favorites.includes(m.id)) ||
+                    m.botter === activeCategory;
+                const q = searchQuery.trim().toLowerCase();
+                const matchesSearch =
+                    !q ||
+                    m.title.toLowerCase().includes(q) ||
+                    m.levelId.toLowerCase().includes(q) ||
+                    m.botter.toLowerCase().includes(q) ||
+                    m.difficulty.toLowerCase().includes(q);
+                return matchesCat && matchesSearch;
+            });
+
+            updateStats();
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                empty.classList.remove("hidden");
+                if (macros.length === 0) {
+                    emptyTitle.textContent = "Your macro library is empty";
+                    emptySubtitle.textContent = "Upload your first Geometry Dash macro file (.echo, .gdr, .mhr, or .ybot) to get started.";
+                    resetFiltersBtn.classList.add("hidden");
+                } else {
+                    emptyTitle.textContent = "No matching macros found";
+                    emptySubtitle.textContent = "Try clearing your search or category filter.";
+                    resetFiltersBtn.classList.remove("hidden");
+                }
+                return;
+            }
+
+            empty.classList.add("hidden");
+            grid.innerHTML = filtered.map(macro => {
+                const isFav = favorites.includes(macro.id);
+                return `
+                    <article class="group bg-slate-900/90 hover:bg-slate-900 border border-slate-800 hover:border-cyan-500/40 rounded-2xl p-5 flex flex-col justify-between transition-all shadow-lg">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-lg border ${getBotterBadgeStyle(macro.botter)}">
+                                    ${macro.botter}
+                                </span>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[11px] font-mono text-slate-400 bg-slate-950 px-2 py-0.5 rounded-md border border-slate-800">${macro.tps}</span>
+                                    <button type="button" onclick="toggleFavorite(${macro.id})" class="p-1.5 rounded-lg bg-slate-950 border border-slate-800 hover:border-amber-500/40 text-sm transition-colors cursor-pointer ${isFav ? 'text-amber-400' : 'text-slate-500'}" title="Star Macro">
+                                        ★
+                                    </button>
+                                </div>
+                            </div>
+
+                            <h3 class="text-base font-bold text-white group-hover:text-cyan-300 transition-colors mb-1">
+                                ${macro.title}
+                            </h3>
+
+                            <div class="flex items-center gap-2 text-[11px] font-mono text-slate-400 mb-2.5">
+                                <span>ID: <strong class="text-slate-200">${macro.levelId}</strong></span>
+                                <span>•</span>
+                                <span class="text-rose-400 font-semibold">${macro.difficulty}</span>
+                            </div>
+
+                            <p class="text-xs text-slate-400 leading-relaxed line-clamp-2 mb-4">
+                                ${macro.description}
+                            </p>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-mono text-slate-500">
+                                ↓ ${macro.downloads || 0} downloads
+                            </span>
+
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="openInspectModalById(${macro.id})" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition-colors cursor-pointer">
+                                    Inspect
+                                </button>
+                                <button type="button" onclick="downloadMacroById(${macro.id})" class="px-3.5 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-xs font-bold text-slate-950 shadow-md shadow-cyan-500/15 transition-all cursor-pointer">
+                                    Get
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        window.openInspectModalById = function(id) {
+            const m = macros.find(item => item.id === id);
+            if (m) openInspectModal(m);
+        };
+
+        window.downloadMacroById = function(id) {
+            const m = macros.find(item => item.id === id);
+            if (m) triggerMacroDownload(m);
+        };
+
+        // Event Listeners
+        document.getElementById("exportHtmlBtn").addEventListener("click", () => {
+            window.exportWebsiteHTML();
+        });
+
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            searchQuery = e.target.value;
+            renderGrid();
+        });
+
+        document.querySelectorAll(".cat-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".cat-btn").forEach(b => {
+                    b.classList.remove("active", "bg-cyan-500", "text-slate-950", "font-semibold");
+                    b.classList.add("bg-slate-900", "text-slate-300", "font-medium");
+                });
+                btn.classList.add("active", "bg-cyan-500", "text-slate-950", "font-semibold");
+                btn.classList.remove("bg-slate-900", "text-slate-300", "font-medium");
+                activeCategory = btn.getAttribute("data-cat");
+                renderGrid();
+            });
+        });
+
+        document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+            searchQuery = "";
+            document.getElementById("searchInput").value = "";
+            activeCategory = "All";
+            document.querySelectorAll(".cat-btn").forEach(b => {
+                const isAll = b.getAttribute("data-cat") === "All";
+                b.className = isAll
+                    ? "cat-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-500 text-slate-950 transition-all shrink-0 cursor-pointer"
+                    : "cat-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition-all shrink-0 cursor-pointer";
+            });
+            renderGrid();
+        });
+
+        document.getElementById("closeInspectBtn").addEventListener("click", closeInspectModal);
+        document.getElementById("inspectModal").addEventListener("click", (e) => {
+            if (e.target.id === "inspectModal") closeInspectModal();
+        });
+
+        document.getElementById("modalDownloadBtn").addEventListener("click", () => {
+            if (currentInspectMacro) triggerMacroDownload(currentInspectMacro);
+        });
+
+        document.getElementById("modalDeleteBtn").addEventListener("click", () => {
+            if (!currentInspectMacro) return;
+            const deletedTitle = currentInspectMacro.title;
+            macros = macros.filter(m => m.id !== currentInspectMacro.id);
+            favorites = favorites.filter(fid => fid !== currentInspectMacro.id);
+            saveState();
+            closeInspectModal();
+            renderGrid();
+            showToast("Deleted " + deletedTitle);
+        });
+
+        document.getElementById("copyCodeBtn").addEventListener("click", () => {
+            if (!currentInspectMacro) return;
+            const temp = document.createElement("textarea");
+            temp.value = currentInspectMacro.code;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            document.body.removeChild(temp);
+            showToast("Copied replay data to clipboard!");
+        });
+
+        // Upload Modal Logic
+        const uploadModal = document.getElementById("uploadModal");
+        let uploadedFileText = "";
+        let uploadedFileName = "";
+
+        function openUploadModal() {
+            uploadModal.classList.remove("hidden");
+            uploadModal.classList.add("flex");
+        }
+
+        document.getElementById("openUploadBtn").addEventListener("click", openUploadModal);
+        document.getElementById("emptyUploadBtn").addEventListener("click", openUploadModal);
+
+        document.getElementById("closeUploadBtn").addEventListener("click", () => {
+            uploadModal.classList.add("hidden");
+            uploadModal.classList.remove("flex");
+        });
+
+        uploadModal.addEventListener("click", (e) => {
+            if (e.target.id === "uploadModal") {
+                uploadModal.classList.add("hidden");
+                uploadModal.classList.remove("flex");
+            }
+        });
+
+        document.getElementById("upFilePicker").addEventListener("change", (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            uploadedFileName = file.name;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                uploadedFileText = evt.target.result || "";
+            };
+            reader.readAsText(file);
+        });
+
+        document.getElementById("uploadForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const title = document.getElementById("upTitle").value.trim();
+            const levelId = document.getElementById("upLevelId").value.trim();
+            const botter = document.getElementById("upBotter").value;
+            const difficulty = document.getElementById("upDiff").value;
+            const tps = document.getElementById("upTps").value.trim();
+            const description = document.getElementById("upDesc").value.trim();
+
+            if (!uploadedFileName) {
+                showToast("Please select a replay file first.");
+                return;
+            }
+
+            const newMacro = {
+                id: Date.now(),
+                title,
+                levelId,
+                botter,
+                difficulty,
+                tps,
+                filename: uploadedFileName,
+                downloads: 0,
+                author: "X",
+                description,
+                code: uploadedFileText
+            };
+
+            macros.unshift(newMacro);
+            saveState();
+            renderGrid();
+
+            e.target.reset();
+            uploadedFileText = "";
+            uploadedFileName = "";
+            uploadModal.classList.add("hidden");
+            uploadModal.classList.remove("flex");
+            showToast("Published " + title + "!");
+        });
+
+        // Boot immediately
+        initLibraryData();
+        renderGrid();
+    </script>
+</body>
+</html>
