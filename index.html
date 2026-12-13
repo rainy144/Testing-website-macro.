@@ -48,6 +48,14 @@
                 console.error("Export failed:", err);
             }
         };
+
+        // Hide the Export HTML button automatically when viewed on GitHub Pages
+        window.addEventListener("DOMContentLoaded", function() {
+            if (window.location.hostname.endsWith("github.io")) {
+                const exportBtn = document.getElementById("exportHtmlBtn");
+                if (exportBtn) exportBtn.style.display = "none";
+            }
+        });
     </script>
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200">
@@ -67,12 +75,36 @@
                         <span class="font-extrabold text-base sm:text-lg tracking-tight text-white">X's Macro Library</span>
                         <span class="hidden sm:inline-block text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">GD Botter Hub</span>
                     </div>
-                    <p class="text-[11px] text-slate-400 hidden sm:block">Echo • GDH • Mega Hack • yBot Replays</p>
+                    <p class="text-[11px] text-slate-400 hidden sm:block">Echo • GDH • Mega Hack v8 • yBot Replays</p>
                 </div>
             </div>
 
             <!-- Action Buttons -->
             <div class="flex items-center gap-2">
+                <button type="button" id="accountsListNavBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-slate-200 border border-slate-700/90 text-xs sm:text-sm font-medium transition-all cursor-pointer" title="View Registered Accounts">
+                    <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/>
+                    </svg>
+                    <span>Accounts</span>
+                    <span id="accountsCountBadge" class="text-[11px] font-mono px-1.5 py-0.2 rounded-md bg-slate-800 text-cyan-300 border border-slate-700">2</span>
+                </button>
+
+                <button type="button" id="loginNavBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-slate-200 border border-slate-700/90 text-xs sm:text-sm font-medium transition-all cursor-pointer">
+                    <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+                    </svg>
+                    <span id="loginNavText">Log In</span>
+                    <span id="roleNavBadge" class="hidden text-[10px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">Owner</span>
+                </button>
+
+                <button type="button" id="ownerPanelNavBtn" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 active:scale-95 text-amber-300 border border-amber-500/40 text-xs sm:text-sm font-semibold transition-all cursor-pointer" title="Open Owner Panel">
+                    <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <span>Owner Panel</span>
+                </button>
+
                 <button type="button" id="exportHtmlBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 border border-slate-700 text-xs sm:text-sm font-medium transition-all cursor-pointer" title="Download this entire website as index.html for GitHub">
                     <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
@@ -80,7 +112,7 @@
                     <span>Export HTML</span>
                 </button>
 
-                <button type="button" id="openUploadBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 active:scale-95 text-slate-950 font-semibold text-xs sm:text-sm shadow-lg shadow-cyan-500/25 transition-all cursor-pointer">
+                <button type="button" id="openUploadBtn" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 active:scale-95 text-slate-950 font-semibold text-xs sm:text-sm shadow-lg shadow-cyan-500/25 transition-all cursor-pointer">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
                     </svg>
@@ -105,7 +137,7 @@
                         Geometry Dash Botter Macro &amp; Replay Archive
                     </h1>
                     <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                        Browse, inspect, and download <span class="text-slate-200 font-medium">.echo</span>, <span class="text-slate-200 font-medium">.gdr</span>, <span class="text-slate-200 font-medium">.mhr</span>, and <span class="text-slate-200 font-medium">.ybot</span> replays uploaded to X's Macro Library.
+                        Browse, inspect, and download <span class="text-slate-200 font-medium">.echo</span>, <span class="text-slate-200 font-medium">.re4</span>, <span class="text-slate-200 font-medium">.mhr</span>, and <span class="text-slate-200 font-medium">.ybot</span> replays uploaded to X's Macro Library.
                     </p>
                 </div>
 
@@ -142,8 +174,8 @@
             <div id="categoryFilters" class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
                 <button type="button" data-cat="All" class="cat-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-500 text-slate-950 transition-all shrink-0 cursor-pointer">All Bots</button>
                 <button type="button" data-cat="Echo" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition-all shrink-0 cursor-pointer">Echo (.echo)</button>
-                <button type="button" data-cat="GDH" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition-all shrink-0 cursor-pointer">GDH (.gdr)</button>
-                <button type="button" data-cat="Mega Hack" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition-all shrink-0 cursor-pointer">Mega Hack (.mhr)</button>
+                <button type="button" data-cat="GDH" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition-all shrink-0 cursor-pointer">GDH (.re4)</button>
+                <button type="button" data-cat="Mega Hack v8" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition-all shrink-0 cursor-pointer">Mega Hack v8 (.mhr)</button>
                 <button type="button" data-cat="yBot" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition-all shrink-0 cursor-pointer">yBot (.ybot)</button>
                 <button type="button" data-cat="Favorites" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 text-amber-300 border border-slate-800 hover:border-amber-500/40 transition-all shrink-0 cursor-pointer">★ Starred</button>
             </div>
@@ -162,9 +194,9 @@
                 </svg>
             </div>
             <h3 id="emptyTitle" class="text-base font-bold text-white mb-1">Your macro library is empty</h3>
-            <p id="emptySubtitle" class="text-xs text-slate-400 mb-4">Upload your first Geometry Dash macro file (.echo, .gdr, .mhr, or .ybot) to get started.</p>
+            <p id="emptySubtitle" class="text-xs text-slate-400 mb-4">Only the Owner can upload Geometry Dash macro files (.echo, .re4, .json, .gdr, .gdr2, or .ybot).</p>
             <div class="flex items-center justify-center gap-2">
-                <button type="button" id="emptyUploadBtn" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-xs font-bold text-slate-950 transition-colors cursor-pointer">Upload Macro</button>
+                <button type="button" id="emptyUploadBtn" class="hidden px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-xs font-bold text-slate-950 transition-colors cursor-pointer">+ Upload Macro</button>
                 <button type="button" id="resetFiltersBtn" class="hidden px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white transition-colors cursor-pointer">Reset Filters</button>
             </div>
         </div>
@@ -215,10 +247,10 @@
                 </div>
 
                 <div class="flex items-center justify-between gap-2.5 pt-2">
-                    <button type="button" id="modalDeleteBtn" class="px-4 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 font-semibold text-xs sm:text-sm transition-all cursor-pointer">
+                    <button type="button" id="modalDeleteBtn" class="hidden px-4 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 font-semibold text-xs sm:text-sm transition-all cursor-pointer">
                         Delete Macro
                     </button>
-                    <button type="button" id="modalDownloadBtn" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm shadow-lg shadow-cyan-500/20 transition-all cursor-pointer">
+                    <button type="button" id="modalDownloadBtn" class="ml-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm shadow-lg shadow-cyan-500/20 transition-all cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
                         </svg>
@@ -258,8 +290,8 @@
                         <label class="block text-xs font-medium text-slate-300 mb-1">Botter</label>
                         <select id="upBotter" class="w-full px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-cyan-500">
                             <option value="Echo">Echo (.echo)</option>
-                            <option value="GDH">GDH (.gdr)</option>
-                            <option value="Mega Hack">Mega Hack (.mhr)</option>
+                            <option value="GDH">GDH (.re4)</option>
+                            <option value="Mega Hack v8">Mega Hack (.json .gdr .gdr2)</option>
                             <option value="yBot">yBot (.ybot)</option>
                         </select>
                     </div>
@@ -276,13 +308,13 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-slate-300 mb-1">TPS / FPS *</label>
-                        <input type="text" id="upTps" required class="w-full px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white font-mono focus:outline-none focus:border-cyan-500">
+                        <label class="block text-xs font-medium text-slate-300 mb-1">TPS / FPS</label>
+                        <input type="text" id="upTps" value="240 TPS" class="w-full px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white font-mono focus:outline-none focus:border-cyan-500">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-slate-300 mb-1">Select Replay File (.echo, .gdr, .mhr, .ybot) *</label>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Select Replay File (.echo, .re4, .json, .gdr, .gdr2, .ybot) *</label>
                     <input type="file" id="upFilePicker" required class="w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-cyan-300 hover:file:bg-slate-700 cursor-pointer">
                 </div>
 
@@ -295,6 +327,148 @@
                     Publish Macro to Library
                 </button>
             </form>
+        </div>
+    </div>
+
+    <!-- Log In Modal (Username & Password only, no email) -->
+    <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-sm w-full overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-lg bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+                        </svg>
+                    </div>
+                    <h2 id="loginModalTitle" class="text-base font-bold text-white">Log In</h2>
+                </div>
+                <button type="button" id="closeLoginBtn" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Logged Out Form -->
+            <form id="loginForm" class="p-5 space-y-4 text-sm">
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Username *</label>
+                    <input type="text" id="loginUsername" required autocomplete="username" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-cyan-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Password *</label>
+                    <input type="password" id="loginPassword" required autocomplete="current-password" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-cyan-500">
+                </div>
+
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm shadow-lg shadow-cyan-500/20 transition-all cursor-pointer">
+                    Continue
+                </button>
+            </form>
+
+            <!-- Logged In Profile View -->
+            <div id="loggedInView" class="hidden p-5 space-y-4 text-center">
+                <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-bold text-lg flex items-center justify-center mx-auto" id="profileAvatar">
+                    X
+                </div>
+                <div>
+                    <div class="text-xs text-slate-400">Signed in as</div>
+                    <div class="flex items-center justify-center gap-1.5 mt-0.5">
+                        <span id="profileUsername" class="text-base font-bold text-white"></span>
+                        <span id="profileRoleBadge" class="hidden text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">Owner</span>
+                    </div>
+                </div>
+                <button type="button" id="logoutBtn" class="w-full py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 font-semibold text-sm transition-all cursor-pointer">
+                    Log Out
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Accounts List Modal -->
+    <div id="accountsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-lg bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-base font-bold text-white">Accounts List</h2>
+                        <p class="text-[11px] text-slate-400">Roles: Owner • Admin • Member</p>
+                    </div>
+                </div>
+                <button type="button" id="closeAccountsBtn" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-4 max-h-80 overflow-y-auto space-y-2" id="accountsListContainer">
+                <!-- Account items injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Owner Panel Modal (Owners only) -->
+    <div id="ownerPanelModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-slate-900 border border-amber-500/30 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800 bg-amber-500/5">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-center text-amber-300 font-bold">
+                        ★
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <h2 class="text-base font-bold text-white">Admin &amp; Owner Panel</h2>
+                            <span class="text-[10px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">Owner</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400">Exclusive controls for Owner accounts</p>
+                    </div>
+                </div>
+                <button type="button" id="closeOwnerPanelBtn" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-5 space-y-4 text-sm">
+                <div class="grid grid-cols-2 gap-2.5 font-mono text-xs">
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+                        <span class="text-slate-500 block text-[10px]">ACTIVE OWNER</span>
+                        <span id="ownerPanelActiveUser" class="text-amber-300 font-bold truncate block mt-0.5">—</span>
+                    </div>
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+                        <span class="text-slate-500 block text-[10px]">REGISTERED ACCOUNTS</span>
+                        <span id="ownerPanelAccountsCount" class="text-cyan-300 font-bold block mt-0.5">0</span>
+                    </div>
+                </div>
+
+                <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
+                    <div class="text-xs font-semibold text-white">Quick Owner Actions</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <button type="button" id="panelUploadMacroBtn" class="w-full py-2 px-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition-all cursor-pointer">
+                            + Upload Macro
+                        </button>
+                        <button type="button" id="panelManageRolesBtn" class="w-full py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-xs transition-all cursor-pointer">
+                            Manage Account Roles
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
+                    <div class="text-xs font-semibold text-white mb-2">Role Permissions</div>
+                    <ul class="space-y-1.5 text-xs text-slate-400">
+                        <li><span class="text-amber-300 font-semibold">Owner:</span> Upload/delete macros, open Owner Panel, and promote/demote Owner, Admin &amp; Member roles.</li>
+                        <li><span class="text-purple-300 font-semibold">Admin:</span> Staff role badge (macro upload &amp; delete restricted to Owner).</li>
+                        <li><span class="text-slate-300 font-semibold">Member:</span> Default role for new accounts; browse, inspect, star, and download macros.</li>
+                    </ul>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -312,22 +486,160 @@
     <script>
         const STORAGE_MACROS_KEY = "x_gd_macros_clean_v1";
         const STORAGE_FAVS_KEY = "x_gd_favs_clean_v1";
+        const STORAGE_USER_KEY = "x_gd_user_clean_v1";
+        const STORAGE_ACCOUNTS_KEY = "x_gd_accounts_list_v1";
+        const FOUNDER_OWNER_NAMES = ["rain144", "rain_144 true account", "x"];
 
         let macros = [];
         let favorites = [];
+        let accountsList = [
+            { username: "rain144", role: "Owner", joinedAt: "Founder" },
+            { username: "rain_144 true account", role: "Owner", joinedAt: "Founder" },
+            { username: "X", role: "Owner", joinedAt: "Founder" }
+        ];
+        let currentUser = "rain144";
         let activeCategory = "All";
         let searchQuery = "";
         let currentInspectMacro = null;
 
+        function isFounderOwner(name) {
+            if (!name) return false;
+            const normalized = name.trim().toLowerCase().replace(/\s+/g, " ");
+            return FOUNDER_OWNER_NAMES.includes(normalized);
+        }
+
+        function getUserRole(name) {
+            if (!name) return "Member";
+            if (isFounderOwner(name)) return "Owner";
+            const found = accountsList.find(acc => acc.username.toLowerCase() === name.trim().toLowerCase());
+            if (found && (found.role === "Owner" || found.role === "Admin" || found.role === "Member")) {
+                return found.role;
+            }
+            return "Member";
+        }
+
+        function isOwnerUser() {
+            return getUserRole(currentUser) === "Owner";
+        }
+
+        function isStaffUser() {
+            // Restrict macro upload and deletion strictly to the Owner role
+            return isOwnerUser();
+        }
+
+        function getRoleBadgeHtml(role) {
+            if (role === "Owner") {
+                return '<span class="text-[10px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">Owner</span>';
+            }
+            if (role === "Admin") {
+                return '<span class="text-[10px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/40">Admin</span>';
+            }
+            return '<span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Member</span>';
+        }
+
+        function saveAccountsList() {
+            try {
+                window.localStorage.setItem(STORAGE_ACCOUNTS_KEY, JSON.stringify(accountsList));
+            } catch (err) {}
+        }
+
+        window.changeAccountRole = function(username, newRole) {
+            if (!isOwnerUser()) {
+                showToast("Only the Owner can change account roles.");
+                return;
+            }
+            if (isFounderOwner(username) && newRole !== "Owner") {
+                showToast("Founder Owner role cannot be removed.");
+                renderAccountsList();
+                return;
+            }
+            const target = accountsList.find(acc => acc.username.toLowerCase() === username.toLowerCase());
+            if (target) {
+                target.role = newRole;
+                saveAccountsList();
+                renderAccountsList();
+                updateAuthUI();
+                showToast("Updated " + target.username + " to " + newRole);
+            }
+        };
+
+        function registerAccountInList(username) {
+            if (!username) return;
+            const clean = username.trim();
+            if (!clean) return;
+            const exists = accountsList.some(acc => acc.username.toLowerCase() === clean.toLowerCase());
+            if (!exists) {
+                accountsList.push({
+                    username: clean,
+                    role: isFounderOwner(clean) ? "Owner" : "Member",
+                    joinedAt: new Date().toLocaleDateString()
+                });
+                saveAccountsList();
+            }
+            renderAccountsList();
+        }
+
+        function renderAccountsList() {
+            const container = document.getElementById("accountsListContainer");
+            const countBadge = document.getElementById("accountsCountBadge");
+            if (countBadge) countBadge.textContent = accountsList.length;
+            if (!container) return;
+
+            const canManageRoles = isOwnerUser();
+
+            container.innerHTML = accountsList.map(acc => {
+                const role = isFounderOwner(acc.username) ? "Owner" : (acc.role || "Member");
+                const isOnline = currentUser && currentUser.toLowerCase() === acc.username.toLowerCase();
+                const avatarStyle = role === "Owner"
+                    ? "bg-amber-500/15 text-amber-300 border-amber-500/30"
+                    : role === "Admin"
+                        ? "bg-purple-500/15 text-purple-300 border-purple-500/30"
+                        : "bg-cyan-500/15 text-cyan-300 border-cyan-500/30";
+                const cardBorder = role === "Owner"
+                    ? "border-amber-500/30"
+                    : role === "Admin"
+                        ? "border-purple-500/30"
+                        : "border-slate-800";
+
+                const roleControl = (canManageRoles && !isFounderOwner(acc.username))
+                    ? `<select onchange="changeAccountRole('${acc.username.replace(/'/g, "\\'")}', this.value)" class="text-[11px] font-mono bg-slate-900 border border-slate-700 text-slate-200 rounded-lg px-2 py-1 focus:outline-none focus:border-cyan-500 cursor-pointer">
+                            <option value="Owner" ${role === "Owner" ? "selected" : ""}>Owner</option>
+                            <option value="Admin" ${role === "Admin" ? "selected" : ""}>Admin</option>
+                            <option value="Member" ${role === "Member" ? "selected" : ""}>Member</option>
+                       </select>`
+                    : (isOnline
+                        ? '<span class="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>You</span>'
+                        : `<span class="text-[11px] font-mono text-slate-500">${role}</span>`);
+
+                return `
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/90 border ${cardBorder}">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-9 h-9 rounded-xl ${avatarStyle} border font-bold text-sm flex items-center justify-center shrink-0">
+                                ${acc.username.charAt(0).toUpperCase()}
+                            </div>
+                            <div class="truncate">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-sm font-bold text-white truncate">${acc.username}</span>
+                                    ${getRoleBadgeHtml(role)}
+                                </div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">${acc.joinedAt || "Member"}${isOnline ? " • Online" : ""}</div>
+                            </div>
+                        </div>
+                        <div class="shrink-0 ml-2">
+                            ${roleControl}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
         function initLibraryData() {
-            macros = [];
-            favorites = [];
             try {
                 const rawM = window.localStorage.getItem(STORAGE_MACROS_KEY);
                 if (rawM) {
-                    const parsed = JSON.parse(rawM);
-                    if (Array.isArray(parsed)) {
-                        macros = parsed;
+                    const parsedM = JSON.parse(rawM);
+                    if (Array.isArray(parsedM)) {
+                        macros = parsedM;
                     }
                 }
                 const rawF = window.localStorage.getItem(STORAGE_FAVS_KEY);
@@ -337,9 +649,90 @@
                         favorites = parsedF;
                     }
                 }
+                const rawA = window.localStorage.getItem(STORAGE_ACCOUNTS_KEY);
+                if (rawA) {
+                    const parsedA = JSON.parse(rawA);
+                    if (Array.isArray(parsedA) && parsedA.length > 0) {
+                        accountsList = parsedA.map(acc =>
+                            isFounderOwner(acc.username) ? { ...acc, role: "Owner" } : { ...acc, role: acc.role || "Member" }
+                        );
+                        if (!accountsList.some(acc => acc.username.toLowerCase() === "rain_144 true account")) {
+                            accountsList.unshift({ username: "rain_144 true account", role: "Owner", joinedAt: "Founder" });
+                        }
+                    }
+                }
+                const rawU = window.localStorage.getItem(STORAGE_USER_KEY);
+                if (rawU) {
+                    currentUser = rawU;
+                } else {
+                    currentUser = "rain144";
+                    window.localStorage.setItem(STORAGE_USER_KEY, currentUser);
+                }
+                registerAccountInList(currentUser);
             } catch (err) {
                 // Fallback safely if localStorage is restricted
             }
+            renderAccountsList();
+            updateAuthUI();
+        }
+
+        function updateAuthUI() {
+            const navText = document.getElementById("loginNavText");
+            const roleNavBadge = document.getElementById("roleNavBadge");
+            const openUploadBtn = document.getElementById("openUploadBtn");
+            const emptyUploadBtn = document.getElementById("emptyUploadBtn");
+            const modalDeleteBtn = document.getElementById("modalDeleteBtn");
+            const ownerPanelNavBtn = document.getElementById("ownerPanelNavBtn");
+            const loginForm = document.getElementById("loginForm");
+            const loggedInView = document.getElementById("loggedInView");
+            const modalTitle = document.getElementById("loginModalTitle");
+            const profileUsername = document.getElementById("profileUsername");
+            const profileRoleBadge = document.getElementById("profileRoleBadge");
+            const profileAvatar = document.getElementById("profileAvatar");
+            const role = getUserRole(currentUser);
+            const owner = isOwnerUser();
+            const staff = isStaffUser();
+
+            function applyRoleBadgeStyle(el, currentRole) {
+                if (!el) return;
+                el.textContent = currentRole;
+                if (currentRole === "Owner") {
+                    el.className = "text-[10px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40";
+                } else if (currentRole === "Admin") {
+                    el.className = "text-[10px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/40";
+                } else {
+                    el.className = "text-[10px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700";
+                }
+            }
+
+            if (currentUser) {
+                if (navText) navText.textContent = currentUser;
+                if (modalTitle) modalTitle.textContent = "Account";
+                if (loginForm) loginForm.classList.add("hidden");
+                if (loggedInView) loggedInView.classList.remove("hidden");
+                if (profileUsername) profileUsername.textContent = currentUser;
+                if (profileAvatar) profileAvatar.textContent = currentUser.charAt(0).toUpperCase();
+                if (roleNavBadge) {
+                    roleNavBadge.classList.remove("hidden");
+                    applyRoleBadgeStyle(roleNavBadge, role);
+                }
+                if (profileRoleBadge) {
+                    profileRoleBadge.classList.remove("hidden");
+                    applyRoleBadgeStyle(profileRoleBadge, role);
+                }
+            } else {
+                if (navText) navText.textContent = "Log In";
+                if (modalTitle) modalTitle.textContent = "Log In";
+                if (loginForm) loginForm.classList.remove("hidden");
+                if (loggedInView) loggedInView.classList.add("hidden");
+                if (roleNavBadge) roleNavBadge.classList.add("hidden");
+                if (profileRoleBadge) profileRoleBadge.classList.add("hidden");
+            }
+
+            if (openUploadBtn) openUploadBtn.classList.toggle("hidden", !staff);
+            if (emptyUploadBtn) emptyUploadBtn.classList.toggle("hidden", !staff);
+            if (modalDeleteBtn) modalDeleteBtn.classList.toggle("hidden", !staff);
+            if (ownerPanelNavBtn) ownerPanelNavBtn.classList.toggle("hidden", !owner);
         }
 
         function saveState() {
@@ -367,7 +760,7 @@
                     return "bg-cyan-500/15 text-cyan-300 border-cyan-500/30";
                 case "GDH":
                     return "bg-emerald-500/15 text-emerald-300 border-emerald-500/30";
-                case "Mega Hack":
+                case "Mega Hack v8":
                     return "bg-purple-500/15 text-purple-300 border-purple-500/30";
                 case "yBot":
                     return "bg-amber-500/15 text-amber-300 border-amber-500/30";
@@ -430,6 +823,8 @@
             document.getElementById("modalDifficulty").textContent = macro.difficulty;
             document.getElementById("modalFilename").textContent = macro.filename;
             document.getElementById("modalCodeBlock").textContent = macro.code;
+            const modalDeleteBtn = document.getElementById("modalDeleteBtn");
+            if (modalDeleteBtn) modalDeleteBtn.classList.toggle("hidden", !isStaffUser());
 
             const modal = document.getElementById("inspectModal");
             modal.classList.remove("hidden");
@@ -473,7 +868,7 @@
                 empty.classList.remove("hidden");
                 if (macros.length === 0) {
                     emptyTitle.textContent = "Your macro library is empty";
-                    emptySubtitle.textContent = "Upload your first Geometry Dash macro file (.echo, .gdr, .mhr, or .ybot) to get started.";
+                    emptySubtitle.textContent = "Upload your first Geometry Dash macro file (.echo, .re4, .mhr, or .ybot) to get started.";
                     resetFiltersBtn.classList.add("hidden");
                 } else {
                     emptyTitle.textContent = "No matching macros found";
@@ -591,7 +986,7 @@
         });
 
         document.getElementById("modalDeleteBtn").addEventListener("click", () => {
-            if (!currentInspectMacro) return;
+            if (!currentInspectMacro || !isStaffUser()) return;
             const deletedTitle = currentInspectMacro.title;
             macros = macros.filter(m => m.id !== currentInspectMacro.id);
             favorites = favorites.filter(fid => fid !== currentInspectMacro.id);
@@ -618,6 +1013,10 @@
         let uploadedFileName = "";
 
         function openUploadModal() {
+            if (!isOwnerUser()) {
+                showToast("Members and Admins cannot upload macros.");
+                return;
+            }
             uploadModal.classList.remove("hidden");
             uploadModal.classList.add("flex");
         }
@@ -650,11 +1049,16 @@
 
         document.getElementById("uploadForm").addEventListener("submit", (e) => {
             e.preventDefault();
+            if (!isOwnerUser()) {
+                showToast("Members and Admins cannot upload macros.");
+                return;
+            }
             const title = document.getElementById("upTitle").value.trim();
             const levelId = document.getElementById("upLevelId").value.trim();
             const botter = document.getElementById("upBotter").value;
             const difficulty = document.getElementById("upDiff").value;
-            const tps = document.getElementById("upTps").value.trim();
+            const tpsInput = document.getElementById("upTps");
+            const tps = (tpsInput ? tpsInput.value.trim() : "") || "240 TPS";
             const description = document.getElementById("upDesc").value.trim();
 
             if (!uploadedFileName) {
@@ -671,7 +1075,7 @@
                 tps,
                 filename: uploadedFileName,
                 downloads: 0,
-                author: "X",
+                author: currentUser || "X",
                 description,
                 code: uploadedFileText
             };
@@ -686,6 +1090,116 @@
             uploadModal.classList.add("hidden");
             uploadModal.classList.remove("flex");
             showToast("Published " + title + "!");
+        });
+
+        // Login Modal Logic (Username & Password only, no email)
+        const loginModal = document.getElementById("loginModal");
+        document.getElementById("loginNavBtn").addEventListener("click", () => {
+            updateAuthUI();
+            loginModal.classList.remove("hidden");
+            loginModal.classList.add("flex");
+        });
+
+        document.getElementById("closeLoginBtn").addEventListener("click", () => {
+            loginModal.classList.add("hidden");
+            loginModal.classList.remove("flex");
+        });
+
+        loginModal.addEventListener("click", (e) => {
+            if (e.target.id === "loginModal") {
+                loginModal.classList.add("hidden");
+                loginModal.classList.remove("flex");
+            }
+        });
+
+        document.getElementById("loginForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const username = document.getElementById("loginUsername").value.trim();
+            const password = document.getElementById("loginPassword").value;
+            if (!username || !password) return;
+
+            currentUser = username;
+            try {
+                window.localStorage.setItem(STORAGE_USER_KEY, currentUser);
+            } catch (err) {}
+
+            registerAccountInList(currentUser);
+            e.target.reset();
+            updateAuthUI();
+            loginModal.classList.add("hidden");
+            loginModal.classList.remove("flex");
+            const role = getUserRole(currentUser);
+            showToast(role !== "Member" ? "Welcome back, " + role + " (" + currentUser + ")!" : "Logged in as " + currentUser + " (Member)");
+        });
+
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+            currentUser = null;
+            try {
+                window.localStorage.removeItem(STORAGE_USER_KEY);
+            } catch (err) {}
+            renderAccountsList();
+            updateAuthUI();
+            loginModal.classList.add("hidden");
+            loginModal.classList.remove("flex");
+            showToast("Logged out");
+        });
+
+        // Accounts List Modal Logic
+        const accountsModal = document.getElementById("accountsModal");
+        document.getElementById("accountsListNavBtn").addEventListener("click", () => {
+            renderAccountsList();
+            accountsModal.classList.remove("hidden");
+            accountsModal.classList.add("flex");
+        });
+
+        document.getElementById("closeAccountsBtn").addEventListener("click", () => {
+            accountsModal.classList.add("hidden");
+            accountsModal.classList.remove("flex");
+        });
+
+        accountsModal.addEventListener("click", (e) => {
+            if (e.target.id === "accountsModal") {
+                accountsModal.classList.add("hidden");
+                accountsModal.classList.remove("flex");
+            }
+        });
+
+        // Owner Panel Modal Logic (Owners only)
+        const ownerPanelModal = document.getElementById("ownerPanelModal");
+        function openOwnerPanel() {
+            if (!isOwnerUser()) {
+                showToast("Only Owner accounts can open the Owner Panel.");
+                return;
+            }
+            const activeUserEl = document.getElementById("ownerPanelActiveUser");
+            const countEl = document.getElementById("ownerPanelAccountsCount");
+            if (activeUserEl) activeUserEl.textContent = currentUser || "Owner";
+            if (countEl) countEl.textContent = String(accountsList.length);
+            ownerPanelModal.classList.remove("hidden");
+            ownerPanelModal.classList.add("flex");
+        }
+
+        function closeOwnerPanel() {
+            ownerPanelModal.classList.add("hidden");
+            ownerPanelModal.classList.remove("flex");
+        }
+
+        document.getElementById("ownerPanelNavBtn").addEventListener("click", openOwnerPanel);
+        document.getElementById("closeOwnerPanelBtn").addEventListener("click", closeOwnerPanel);
+        ownerPanelModal.addEventListener("click", (e) => {
+            if (e.target.id === "ownerPanelModal") closeOwnerPanel();
+        });
+
+        document.getElementById("panelUploadMacroBtn").addEventListener("click", () => {
+            closeOwnerPanel();
+            openUploadModal();
+        });
+
+        document.getElementById("panelManageRolesBtn").addEventListener("click", () => {
+            closeOwnerPanel();
+            renderAccountsList();
+            accountsModal.classList.remove("hidden");
+            accountsModal.classList.add("flex");
         });
 
         // Boot immediately
